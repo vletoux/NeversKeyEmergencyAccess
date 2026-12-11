@@ -1,0 +1,63 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource_common.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "winres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDD_ABOUT DIALOGEX 0, 0, 262, 150
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About NeversKey Emergency Access"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "", IDC_ABOUT_ICON, "Static", SS_ICON | SS_REALSIZEIMAGE, 11, 9, 21, 20
+    LTEXT           "Why NeversKey: la botte de Nevers", IDC_TITLE, 40, 9, 211, 14, SS_NOPREFIX
+    LTEXT           "", IDC_ABOUT_TEXT, 40, 28, 211, 76, SS_NOPREFIX
+    CONTROL         "<a href=""https://neverskey.com/"">https://neverskey.com/</a>", IDC_ABOUT_LINK, "SysLink", WS_TABSTOP, 40, 106, 211, 9
+    LTEXT           "", IDC_FOOTER, 0, 124, 262, 1, NOT WS_VISIBLE
+    LTEXT           "", IDC_ABOUT_COPYRIGHT, 11, 134, 180, 9, SS_NOPREFIX
+    DEFPUSHBUTTON   "Close", IDCANCEL, 201, 130, 50, 14
+END
+
+IDD_RUNLOG DIALOGEX 0, 0, 306, 280
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_LOG, 0, 2, 292, 226, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    CONTROL         "<a>Advanced: show the log</a>", IDC_LOG_LINK, "SysLink", WS_TABSTOP, 0, 231, 200, 10
+    LTEXT           "", IDC_STATUS, 0, 246, 292, 28
+END
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE
+BEGIN
+    "resource_common.h\0"
+END
+
+2 TEXTINCLUDE
+BEGIN
+    "#include ""winres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{A3C5E7F9-1B2D-4F6A-8C0E-2D4F6A8C0E13}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>NeversKeyEmergencyAccessCore</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="NeversKeyEmergencyAccess.props" />
+  </ImportGroup>
+  <PropertyGroup>
+    <NkGenerateVersion>true</NkGenerateVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="cert_rights.c" />
+    <ClCompile Include="check_eval.c" />
+    <ClCompile Include="backup.c" />
+    <ClCompile Include="base45.c" />
+    <ClCompile Include="bignum.c" />
+    <ClCompile Include="buffer.c" />
+    <ClCompile Include="camera.c" />
+    <ClCompile Include="ceremony.c" />
+    <ClCompile Include="backup_collect.c" />
+    <ClCompile Include="connect.c" />
+    <ClCompile Include="rootkey.c" />
+    <ClCompile Include="darkmode.c" />
+    <ClCompile Include="deploy_reg.c" />
+    <ClCompile Include="issue.c" />
+    <ClCompile Include="check_probe.c" />
+    <ClCompile Include="console.c" />
+    <ClCompile Include="acceptor_cert.c" />
+    <ClCompile Include="cert_format.c" />
+    <ClCompile Include="check_fix.c" />
+    <ClCompile Include="connect_card.c" />
+    <ClCompile Include="winrm_enable.c" />
+    <ClCompile Include="qr_encode.c" />
+    <ClCompile Include="qr_decode.c" />
+    <ClCompile Include="card_request.c" />
+    <ClCompile Include="piv.c" />
+    <ClCompile Include="pku2u_retrieve.c" />
+    <ClCompile Include="enroll_script.c" />
+    <ClCompile Include="secmem.c" />
+    <ClCompile Include="shamir.c" />
+    <ClCompile Include="token.c" />
+    <ClCompile Include="trace.c" />
+    <ClCompile Include="trace_record.c" />
+    <ClCompile Include="ui_frame.c" />
+    <ClCompile Include="ui_pickers.c" />
+    <ClCompile Include="ui_taskdialog.c" />
+    <ClCompile Include="util.c" />
+    <ClCompile Include="..\third_party\qrcodegen\qrcodegen.c">
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\third_party\quirc\decode.c">
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <DisableSpecificWarnings>4018;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="..\third_party\quirc\identify.c">
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <DisableSpecificWarnings>4018;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="..\third_party\quirc\quirc.c">
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <DisableSpecificWarnings>4018;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="..\third_party\quirc\version_db.c">
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <DisableSpecificWarnings>4018;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="card_internal.h" />
+    <ClInclude Include="cert_format.h" />
+    <ClInclude Include="check_internal.h" />
+    <ClInclude Include="connect_internal.h" />
+    <ClInclude Include="darkmode.h" />
+    <ClInclude Include="nk.h" />
+    <ClInclude Include="token_internal.h" />
+    <ClInclude Include="ui.h" />
+    <ClInclude Include="version.h" />
+    <ClInclude Include="..\third_party\qrcodegen\qrcodegen.h" />
+    <ClInclude Include="..\third_party\quirc\quirc.h" />
+    <ClInclude Include="..\third_party\quirc\quirc_internal.h" />
+    <ClInclude Include="..\lib\eidvirtual\eidvprov.h" />
+  </ItemGroup>
+  <!-- the two dialogs of gui.c, used by both applications: compiled by NeversKeyEmergencyAccess.rc
+       and NeversKeyEmergencyAccessVault.rc (#include), listed here once for the resource editor -->
+  <ItemGroup>
+    <ResourceCompile Include="Common.rc">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ResourceCompile>
+    <ClInclude Include="resource_common.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

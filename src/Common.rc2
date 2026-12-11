@@ -1,0 +1,54 @@
+// Common.rc2: resources the resource editor does not edit, included by
+// NeversKeyEmergencyAccess.rc (the administrator workstation) and NeversKeyEmergencyAccessVault.rc (the
+// offline ceremony) outside APSTUDIO_INVOKED. Each of them defines
+// NK_RC_DESCRIPTION and NK_RC_NAME first.
+//
+// The dialogs are edited with the resource editor (which rewrites the .rc, and
+// resource_ids.h, on save: comments there are not kept): the pages of each
+// application in its .rc file, and in Common.rc (listed in NeversKeyEmergencyAccessCore for
+// the editor, compiled through an #include of both .rc files) the two dialogs
+// of gui.c: IDD_HOME, the main window, drawn by gui.c (the
+// vault or the NeversKey, and the actions of its state, sized to what it
+// shows), and IDD_RUNLOG, what an action did step by step. Each action opens
+// an Aero wizard over the main window (gui.c): its pages are property sheet
+// pages of 306 x 280; the wizard draws the title of the page and the command
+// area: Back, Next (the action of the page) and Close.
+
+#ifdef APSTUDIO_INVOKED
+#error this file is not editable by Microsoft Visual C++
+#endif
+
+#include "version.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "Common.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION NK_VERSION_MAJOR, NK_VERSION_MINOR, NK_VERSION_PATCH, NK_VERSION_BUILD
+ PRODUCTVERSION NK_VERSION_MAJOR, NK_VERSION_MINOR, NK_VERSION_PATCH, NK_VERSION_BUILD
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "MySmartLogon"
+            VALUE "FileDescription", NK_RC_DESCRIPTION
+            VALUE "FileVersion", NK_FILE_VERSION_STRING_A
+            VALUE "InternalName", NK_RC_NAME
+            VALUE "LegalCopyright", NK_COPYRIGHT_A
+            VALUE "OriginalFilename", NK_RC_NAME ".exe"
+            VALUE "ProductName", "NeversKey Emergency Access"
+            VALUE "ProductVersion", NK_VERSION_STRING_A
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

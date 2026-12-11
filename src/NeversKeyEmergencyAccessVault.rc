@@ -1,0 +1,305 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource_vault.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "winres.h"
+#include "resource_common.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Anglais (États-Unis) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_APP                 ICON                    "vault.ico"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_HOME DIALOGEX 0, 0, 340, 210
+STYLE DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "NeversKey Emergency Access Vault"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Vault open", IDC_HOME_TITLE, 11, 7, 318, 13, SS_NOPREFIX
+    LTEXT           "Vault open: the root key is in memory", IDC_HOME_BANDTEXT, 17, 29, 228, 9, SS_NOPREFIX
+    RTEXT           "closes in 4:57", IDC_HOME_COUNTDOWN, 248, 29, 75, 9, SS_NOPREFIX
+    LTEXT           "", IDC_HOME_BAND, 11, 25, 318, 17, WS_CLIPSIBLINGS
+    CONTROL         "", IDC_HOME_ART, "Static", SS_OWNERDRAW, 33, 50, 64, 60
+    CTEXT           "Vault contoso", IDC_HOME_NAME, 11, 113, 108, 9, SS_NOPREFIX
+    CTEXT           "valid until 2046-11-23", IDC_HOME_META, 11, 123, 108, 17, SS_NOPREFIX
+    CONTROL         "<a>5E0E D7A1 0B3E 77D2 1F00 8A3C 9D11 C0FE 4B2A 33C7</a>", IDC_HOME_FOOT, "SysLink", WS_TABSTOP, 11, 141, 108, 18
+    LTEXT           "Page of the state (IDD_HOME_V_*)", IDC_HOME_PAGE, 129, 50, 200, 122, NOT WS_VISIBLE
+    LTEXT           "", IDC_HOME_STATUSICON, 11, 180, 11, 10
+    LTEXT           "Ready. Keep this machine offline.", IDC_STATUS, 24, 180, 305, 9, SS_NOPREFIX | SS_EDITCONTROL
+    CONTROL         "<a>About NeversKey</a>", IDC_ABOUT, "SysLink", WS_TABSTOP, 11, 194, 80, 9
+END
+
+IDD_HOME_V_NONE DIALOGEX 0, 0, 200, 72
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "Create a vault", IDC_V_CREATE, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 0, 200, 22
+    CONTROL         "Open a vault", IDC_V_OPEN, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 25, 200, 22
+    CONTROL         "Check my share", IDC_V_CHECKSHARE, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 50, 200, 22
+END
+
+IDD_HOME_V_FRESH DIALOGEX 0, 0, 200, 47
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "Back up", IDC_V_BACKUP, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 0, 200, 22
+    CONTROL         "Discard this vault", IDC_V_CLOSE, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 25, 200, 22
+END
+
+IDD_HOME_V_OPEN DIALOGEX 0, 0, 200, 146
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Emergency access", IDC_HOME_PREPTITLE, 0, 0, 200, 9, SS_NOPREFIX
+    CONTROL         "Issue a NeversKey", IDC_V_ISSUE, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 11, 200, 22
+    CONTROL         "Answer a request", IDC_V_ANSWER, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 36, 200, 22
+    LTEXT           "Vault management", IDC_HOME_PREPTITLE2, 0, 63, 200, 9, SS_NOPREFIX
+    CONTROL         "Back up again", IDC_V_BACKUP, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 74, 200, 22
+    CONTROL         "Export the certificate", IDC_V_EXPORT, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 99, 200, 22
+    CONTROL         "Close the vault", IDC_V_CLOSE, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 124, 200, 22
+END
+
+IDD_HOME_V_CLOSED DIALOGEX 0, 0, 200, 97
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "Open the vault", IDC_V_OPEN, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 0, 200, 22
+    CONTROL         "Test the backups", IDC_V_TEST, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 25, 200, 22
+    CONTROL         "Check my share", IDC_V_CHECKSHARE, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 50, 200, 22
+    CONTROL         "Forget this vault", IDC_V_FORGET, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 75, 200, 22
+END
+
+IDD_CREATE DIALOGEX 0, 0, 306, 120
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "The vault holds the root key of NeversKey. Create it here, on this offline machine: the key is generated here and stays in memory until you back it up.",-1,0,2,292,26
+    LTEXT           "&Name:",-1,0,35,74,8
+    EDITTEXT        IDC_NAME,76,33,216,12,ES_AUTOHSCROLL
+    LTEXT           "&Key:",-1,0,53,74,8
+    COMBOBOX        IDC_BITS,76,51,70,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Validity (years):",-1,0,71,74,8
+    EDITTEXT        IDC_YEARS,76,69,30,12,ES_NUMBER
+    LTEXT           "",IDC_STATUS,0,90,292,26,SS_EDITCONTROL
+END
+
+IDD_BACKUP DIALOGEX 0, 0, 306, 212
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "",IDC_NOTE,0,2,292,26
+    LTEXT           "&Backup:",-1,0,35,74,8
+    COMBOBOX        IDC_KIND,76,33,216,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Backup &folder:",-1,0,53,74,8
+    EDITTEXT        IDC_OUTDIR,76,51,170,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "B&rowse...",IDC_BROWSE_DIR,250,50,42,14
+    LTEXT           "&Passphrase:",IDC_PASS1LABEL,0,71,74,8
+    EDITTEXT        IDC_PASS1,76,69,216,12,ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "C&onfirm:",IDC_PASS2LABEL,0,87,74,8
+    EDITTEXT        IDC_PASS2,76,85,216,12,ES_PASSWORD | ES_AUTOHSCROLL
+    CONTROL         "Also &keep it as files (encrypted key file .nkroot, QR text)",IDC_BACKUPFILES,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,76,103,216,10
+    LTEXT           "&Custodians:",IDC_COUNTLABEL,0,71,74,8
+    EDITTEXT        IDC_COUNT,76,69,24,12,ES_NUMBER
+    LTEXT           "&Needed to open the vault:",IDC_THRESHOLDLABEL,110,71,94,8
+    EDITTEXT        IDC_THRESHOLD,206,69,24,12,ES_NUMBER
+    LTEXT           "(2 to 16)",IDC_OFLABEL,236,71,56,8
+    CONTROL         "Each custodian &protects their share with a passphrase",IDC_PROTECT,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,76,87,216,10
+    LTEXT           "",IDC_STATUS,0,124,292,72,SS_EDITCONTROL
+END
+
+IDD_QR DIALOGEX 0, 0, 306, 212
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "",IDC_QRINFO,0,2,292,44
+    CONTROL         "",IDC_QR,"Static",SS_OWNERDRAW,71,48,150,150
+    CONTROL         "<a>Open the folder of the backup</a>",IDC_OPENFOLDER,"SysLink",WS_TABSTOP,0,202,200,10
+END
+
+IDD_OPEN DIALOGEX 0, 0, 306, 240
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "",IDC_NOTE,0,2,292,26
+    CONTROL         "Image files of the backup",IDC_FROM_IMAGE,"Button",BS_COMMANDLINK | WS_TABSTOP,0,30,292,32
+    CONTROL         "Show it to the camera",IDC_FROM_CAMERA,"Button",BS_COMMANDLINK | WS_TABSTOP,0,64,292,32
+    CONTROL         "A folder of shares",IDC_FROM_SHARES,"Button",BS_COMMANDLINK | WS_TABSTOP,0,98,292,32
+    CONTROL         "The key file (.nkroot)",IDC_FROM_KEYFILE,"Button",BS_COMMANDLINK | WS_TABSTOP,0,132,292,32
+    CONTROL         "The text of the QR code (.txt)",IDC_FROM_QRTEXT,"Button",BS_COMMANDLINK | WS_TABSTOP,0,166,292,32
+    LTEXT           "",IDC_STATUS,0,202,292,36,SS_EDITCONTROL
+END
+
+IDD_OPENPASS DIALOGEX 0, 0, 306, 120
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "",IDC_NOTE,0,2,292,26
+    LTEXT           "&Passphrase:",IDC_PASS1LABEL,0,35,74,8
+    EDITTEXT        IDC_PASS1,76,33,216,12,ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "",IDC_STATUS,76,50,216,60,SS_EDITCONTROL
+END
+
+IDD_ISSUE DIALOGEX 0, 0, 306, 186
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "A NeversKey is a certificate of this vault for a local account of the machines, valid a few hours. Every one issued is written to the issuance log.",IDC_NOTE,0,2,292,18
+    CONTROL         "For a &USB key plugged in here",IDC_DEST_USB,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,0,24,292,10
+    LTEXT           "USB key:",IDC_DRIVELABEL,12,39,78,8
+    COMBOBOX        IDC_DRIVE,92,37,154,80,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "R&efresh",IDC_REFRESH,250,36,42,14
+    CONTROL         "For a request &file from a workstation",IDC_DEST_REQUEST,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,0,56,292,10
+    LTEXT           "&Request file:",IDC_REQUESTLABEL,12,71,78,8
+    EDITTEXT        IDC_REQUEST,92,69,154,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "Bro&wse...",IDC_BROWSE_REQUEST,250,68,42,14
+    LTEXT           "Code read by &phone:",IDC_CODELABEL,12,89,78,8
+    EDITTEXT        IDC_CODE,92,87,110,12,ES_UPPERCASE | ES_AUTOHSCROLL
+    LTEXT           "Local &account:",-1,0,111,90,8,WS_GROUP
+    EDITTEXT        IDC_ACCOUNT,92,109,94,12,ES_AUTOHSCROLL
+    LTEXT           "Valid (&hours):",-1,198,111,52,8
+    EDITTEXT        IDC_HOURS,254,109,38,12,ES_NUMBER
+    LTEXT           "",IDC_STATUS,0,128,292,44,SS_EDITCONTROL
+END
+
+IDD_SHAREPASS DIALOGEX 0, 0, 306, 120
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "",IDC_QRINFO,0,2,292,26
+    LTEXT           "&Passphrase:",-1,0,35,74,8
+    EDITTEXT        IDC_PASS1,76,33,216,12,ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "C&onfirm:",IDC_PASSLABEL,0,51,74,8
+    EDITTEXT        IDC_PASS2,76,49,216,12,ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "",IDC_STATUS,0,68,292,40,SS_EDITCONTROL
+END
+
+IDD_CAMERA DIALOGEX 0, 0, 306, 240
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Show the printed page, or the shares one after the other, to the camera. This page closes by itself once the key can be rebuilt.",-1,0,2,292,18
+    CONTROL         "",IDC_PREVIEW,"Static",SS_OWNERDRAW,0,22,292,150
+    EDITTEXT        IDC_LOG,0,175,292,32,ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | WS_VSCROLL
+    CONTROL         "<a>Advanced: show the log</a>",IDC_LOG_LINK,"SysLink",WS_TABSTOP,0,209,200,10
+    LTEXT           "",IDC_STATUS,0,221,292,16,SS_EDITCONTROL
+END
+
+IDD_CHECKSHARE DIALOGEX 0, 0, 306, 240
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "A custodian checks their own share, alone: it opens with their passphrase and belongs to this vault. The key is not rebuilt, and no other share is needed.",-1,0,2,292,26
+    CONTROL         "A file of my share",IDC_FROM_SHAREFILE,"Button",BS_COMMANDLINK | WS_TABSTOP,0,30,292,32
+    CONTROL         "Show my share to the camera",IDC_FROM_CAMERA,"Button",BS_COMMANDLINK | WS_TABSTOP,0,64,292,32
+    LTEXT           "",IDC_STATUS,0,104,292,60,SS_EDITCONTROL
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource_vault.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""winres.h""\r\n"
+    "#include ""resource_common.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define NK_RC_DESCRIPTION ""NeversKey Emergency Access Vault""\r\n"
+    "#define NK_RC_NAME ""NeversKeyEmergencyAccessVault""\r\n"
+    "#include ""Common.rc""\r\n"
+    "#include ""Common.rc2""\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO
+BEGIN
+    IDD_CREATE, DIALOG
+    BEGIN
+    END
+
+    IDD_OPEN, DIALOG
+    BEGIN
+    END
+
+    IDD_CHECKSHARE, DIALOG
+    BEGIN
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// AFX_DIALOG_LAYOUT
+//
+
+IDD_CHECKSHARE AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+#endif    // Anglais (États-Unis) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define NK_RC_DESCRIPTION "NeversKey Emergency Access Vault"
+#define NK_RC_NAME "NeversKeyEmergencyAccessVault"
+#include "Common.rc"
+#include "Common.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

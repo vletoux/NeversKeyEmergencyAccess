@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{6B1E4C2A-9D3F-4E7A-B2C5-0F8D3A1E6C47}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>NeversKeyEmergencyAccess</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="NeversKeyEmergencyAccess.props" />
+  </ImportGroup>
+  <!-- administrator workstation: the certificate of the root, the NeversKey, the deployment; never the root key -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>NK_APP_STATION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NK_APP_STATION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="main.c" />
+    <ClCompile Include="cli.c" />
+    <ClCompile Include="gui_art.c" />
+    <ClCompile Include="gui_checklist.c" />
+    <ClCompile Include="gui_home.c" />
+    <ClCompile Include="gui_home_layout.c" />
+    <ClCompile Include="gui_steps.c" />
+    <ClCompile Include="gui_util.c" />
+    <ClCompile Include="gui_wizard.c" />
+    <ClCompile Include="station_app.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="gui.h" />
+    <ClInclude Include="gui_internal.h" />
+    <ClInclude Include="nk.h" />
+    <ClInclude Include="resource_ids.h" />
+    <ClInclude Include="resource_common.h" />
+    <ClInclude Include="resource_station.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="NeversKeyEmergencyAccess.rc" />
+    <None Include="Common.rc2" />
+    <None Include="scripts\Enroll.ps1" />
+    <None Include="Common.manifest" />
+    <Image Include="neverskey.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="NeversKeyEmergencyAccessCore.vcxproj">
+      <Project>{A3C5E7F9-1B2D-4F6A-8C0E-2D4F6A8C0E13}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

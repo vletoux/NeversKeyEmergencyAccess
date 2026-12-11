@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>PKU2U crisis logon: what the workstation and the target need</title>
+  <defs>
+    <marker id="arrowC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="800" fill="#ffffff"/>
+  <text x="500" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">PKU2U crisis logon: what each side needs</text>
+
+  <!-- panels -->
+  <rect x="20" y="60" width="400" height="440" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="40" y="88" font-size="15" font-weight="600" fill="#1e3a8a">Administrator workstation</text>
+  <text x="40" y="104" font-size="11.5" fill="#475569">client, initiator: mstsc /restrictedadmin, WinRM</text>
+  <rect x="580" y="60" width="400" height="440" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="600" y="88" font-size="15" font-weight="600" fill="#14532d">Target machine</text>
+  <text x="600" y="104" font-size="11.5" fill="#475569">acceptor: RDP, WinRM</text>
+
+  <!-- workstation: crisis card -->
+  <rect x="40" y="116" width="360" height="122" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="134" font-size="11.5" font-weight="600" fill="#334155">Crisis card (EIDVirtual reader) and credman</text>
+  <rect x="56" y="142" width="328" height="40" rx="5" fill="#ffedd5" stroke="#c2410c"/>
+  <text x="68" y="159" font-size="12.5" font-weight="600" fill="#7c2d12">C · crisis certificate CN=nkrescue</text>
+  <text x="68" y="175" font-size="11" fill="#7c2d12">issued by R, valid a few hours, key on the card</text>
+  <rect x="56" y="188" width="328" height="40" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="68" y="205" font-size="12.5" font-weight="600" fill="#334155">credman entry PKU2U-SRV → C</text>
+  <text x="68" y="221" font-size="11" fill="#475569">Domain Certificate, bare host name, no PIN</text>
+
+  <!-- workstation: Local Cert Issuer -->
+  <rect x="40" y="250" width="360" height="130" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="268" font-size="11.5" font-weight="600" fill="#334155">LocalMachine \ Local Cert Issuer</text>
+  <rect x="56" y="276" width="328" height="40" rx="5" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="68" y="293" font-size="12.5" font-weight="600" fill="#4c1d95">R · NeversKey root</text>
+  <text x="68" y="309" font-size="11" fill="#4c1d95">public certificate; its key stays in the safe</text>
+  <rect x="56" y="322" width="328" height="40" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+  <text x="68" y="339" font-size="12.5" font-weight="600" fill="#134e4a">A · acceptor certificate of the target</text>
+  <text x="68" y="355" font-size="11" fill="#134e4a">pinned, public part only (elevation)</text>
+
+  <!-- workstation: settings -->
+  <rect x="40" y="392" width="360" height="94" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="410" font-size="11.5" font-weight="600" fill="#334155">Settings</text>
+  <text x="52" y="429" font-size="11.5" fill="#334155">Local identity provider: Enabled = 1</text>
+  <text x="52" y="447" font-size="11.5" fill="#334155">PKU2U online identities: AllowOnlineID = 1</text>
+  <text x="52" y="465" font-size="11.5" fill="#334155">WinRM only: target in TrustedHosts</text>
+
+  <!-- target: My -->
+  <rect x="600" y="116" width="360" height="76" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="612" y="134" font-size="11.5" font-weight="600" fill="#334155">LocalMachine \ My</text>
+  <rect x="616" y="142" width="328" height="40" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+  <text x="628" y="159" font-size="12.5" font-weight="600" fill="#134e4a">A · acceptor certificate + private key</text>
+  <text x="628" y="175" font-size="11" fill="#134e4a">self-signed, no CA rights; one per issuer name</text>
+
+  <!-- target: Local Cert Issuer -->
+  <rect x="600" y="204" width="360" height="130" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="612" y="222" font-size="11.5" font-weight="600" fill="#334155">LocalMachine \ Local Cert Issuer</text>
+  <rect x="616" y="230" width="328" height="40" rx="5" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="628" y="247" font-size="12.5" font-weight="600" fill="#4c1d95">R · NeversKey root</text>
+  <text x="628" y="263" font-size="11" fill="#4c1d95">public certificate (deployment settings)</text>
+  <rect x="616" y="276" width="328" height="40" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+  <text x="628" y="293" font-size="12.5" font-weight="600" fill="#134e4a">A · its own acceptor, pinned</text>
+  <text x="628" y="309" font-size="11" fill="#134e4a">A must chain here too, not only on the client</text>
+
+  <!-- target: settings -->
+  <rect x="600" y="346" width="360" height="140" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="612" y="364" font-size="11.5" font-weight="600" fill="#334155">Settings</text>
+  <text x="612" y="383" font-size="11.5" fill="#334155">Local identity provider: Enabled = 1</text>
+  <text x="612" y="401" font-size="11.5" fill="#334155">PKU2U online identities: AllowOnlineID = 1</text>
+  <text x="612" y="419" font-size="11.5" fill="#334155">Local account nkrescue = CN of C, administrator</text>
+  <text x="612" y="437" font-size="11.5" fill="#334155">RDP: NLA, DisableRestrictedAdmin = 0</text>
+  <text x="612" y="455" font-size="11.5" fill="#334155">WinRM: built-in Administrator (RID 500),</text>
+  <text x="612" y="472" font-size="11.5" fill="#334155">or LocalAccountTokenFilterPolicy = 1</text>
+
+  <!-- the crossed checks -->
+  <line x1="386" y1="162" x2="612" y2="250" stroke="#c2410c" stroke-width="2.5" marker-end="url(#arrowC)"/>
+  <line x1="614" y1="162" x2="388" y2="342" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrowA)"/>
+  <text x="500" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c2410c">C is checked on the target:</text>
+  <text x="500" y="137" text-anchor="middle" font-size="11.5" fill="#c2410c">its chain must end at R</text>
+  <text x="500" y="388" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f766e">A is checked on the client:</text>
+  <text x="500" y="403" text-anchor="middle" font-size="11.5" fill="#0f766e">its chain must end at the</text>
+  <text x="500" y="418" text-anchor="middle" font-size="11.5" fill="#0f766e">pinned A</text>
+
+  <!-- the exchange -->
+  <rect x="20" y="516" width="960" height="268" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="544" font-size="15" font-weight="600" fill="#0f172a">The exchange (PKU2U through Negotiate)</text>
+  <g font-size="12.5" fill="#1e293b">
+    <circle cx="50" cy="569" r="10" fill="#475569"/><text x="50" y="573" text-anchor="middle" font-size="11" fill="#ffffff">1</text>
+    <text x="70" y="573">The client finds C through the credman entry of the target name, and sends the issuer <tspan font-weight="600">names</tspan> of its Local Cert Issuer.</text>
+    <circle cx="50" cy="597" r="10" fill="#475569"/><text x="50" y="601" text-anchor="middle" font-size="11" fill="#ffffff">2</text>
+    <text x="70" y="601">The target picks a certificate of its My, with a private key, whose issuer name is in that list, and presents it: A.</text>
+    <circle cx="50" cy="625" r="10" fill="#475569"/><text x="50" y="629" text-anchor="middle" font-size="11" fill="#ffffff">3</text>
+    <text x="70" y="629">The client validates A: its chain must end in the client's Local Cert Issuer, where A is pinned (else CERT_E_CHAINING).</text>
+    <circle cx="50" cy="653" r="10" fill="#475569"/><text x="50" y="657" text-anchor="middle" font-size="11" fill="#ffffff">4</text>
+    <text x="70" y="657">The client signs with the key of C, without PIN. The target validates C: its chain must end in the target's Local Cert Issuer, at R.</text>
+    <circle cx="50" cy="681" r="10" fill="#475569"/><text x="50" y="685" text-anchor="middle" font-size="11" fill="#ffffff">5</text>
+    <text x="70" y="685">The CN of C names the local account: network logon (event 4624, Pku2u), then RDP in Restricted Admin mode or WinRM.</text>
+  </g>
+  <g font-size="11.5" fill="#475569">
+    <text x="40" y="718">Every CA in a Local Cert Issuer can issue logons for every enabled local account: that is why A carries no CA rights</text>
+    <text x="40" y="734">(no basic constraints CA, no keyCertSign) and why nothing else belongs in that store.</text>
+    <text x="40" y="756">Step 2 matches names, not certificates: two certificates with a key and the same issuer name in My are ambiguous.</text>
+    <text x="40" y="772">Variant tested in lab 7: A is the Remote Desktop certificate, linked into My and Local Cert Issuer; the client reads it over TLS.</text>
+  </g>
+</svg>

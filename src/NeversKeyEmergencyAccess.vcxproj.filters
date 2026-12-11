@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;rc2;ico;cur;bmp;dlg;manifest;ps1;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="cli.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="gui_art.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="gui_checklist.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="gui_home.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="gui_home_layout.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="gui_steps.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="gui_util.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="gui_wizard.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="station_app.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="gui.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="gui_internal.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="nk.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource_ids.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource_common.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource_station.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="NeversKeyEmergencyAccess.rc">
+      <Filter>Resource files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Common.rc2">
+      <Filter>Resource files</Filter>
+    </None>
+    <None Include="scripts\Enroll.ps1">
+      <Filter>Resource files</Filter>
+    </None>
+    <None Include="Common.manifest">
+      <Filter>Resource files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="neverskey.ico">
+      <Filter>Resource files</Filter>
+    </Image>
+  </ItemGroup>
+</Project>

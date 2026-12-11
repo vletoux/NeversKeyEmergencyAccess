@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;rc2;ico;cur;bmp;dlg;manifest;ps1;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="cert_rights.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="check_eval.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="backup.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="base45.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="bignum.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="buffer.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="camera.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="ceremony.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="backup_collect.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="connect.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="rootkey.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="darkmode.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="deploy_reg.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="issue.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="check_probe.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="console.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="acceptor_cert.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="cert_format.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="check_fix.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="connect_card.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="winrm_enable.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="qr_encode.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="qr_decode.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="card_request.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="piv.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pku2u_retrieve.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="enroll_script.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="secmem.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="shamir.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="token.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="trace.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="trace_record.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="ui_frame.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="ui_pickers.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="ui_taskdialog.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="util.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\third_party\qrcodegen\qrcodegen.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\third_party\quirc\decode.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\third_party\quirc\identify.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\third_party\quirc\quirc.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\third_party\quirc\version_db.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="card_internal.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="cert_format.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="check_internal.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="connect_internal.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="darkmode.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="nk.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="token_internal.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="ui.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="version.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\third_party\qrcodegen\qrcodegen.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\third_party\quirc\quirc.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\third_party\quirc\quirc_internal.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\eidvirtual\eidvprov.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource_common.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Common.rc">
+      <Filter>Resource files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

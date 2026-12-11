@@ -1,0 +1,39 @@
+# Build output
+/build/
+/out/
+/x64/
+/ARM64/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.exe
+*.dll
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.aps
+ipch/
+
+# Key material: never committed
+*.pfx
+*.p12
+*.key
+*.nkroot
+*.nkshare
+
+# Prebuilt dependencies (EIDVirtual static library) are committed
+!lib/**/*.lib
+
+# Generated at build time by GenerateVersion.ps1
+src/version.h
+
+# Outputs of manual runs from src/
+src/NeversKey-log.txt
+src/NeversKey-Enroll.ps1
+src/test-*
+src/test.cer

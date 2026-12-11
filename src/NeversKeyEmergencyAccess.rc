@@ -1,0 +1,237 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource_station.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "winres.h"
+#include "resource_common.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APP ICON "neverskey.ico"
+
+IDR_ENROLL_PS1 RCDATA "scripts\\Enroll.ps1"
+
+IDD_HOME DIALOGEX 0, 0, 340, 286
+STYLE DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "NeversKey Emergency Access"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Step 1 of 3: prepare the key", IDC_HOME_TITLE, 11, 7, 318, 13, SS_NOPREFIX
+    LTEXT           "Vault contoso, valid until 2046-11-23", IDC_HOME_TOP, 11, 25, 230, 9, SS_NOPREFIX
+    CONTROL         "<a>Change vault</a>", IDC_W_TOPLINK, "SysLink", LWS_RIGHT | WS_TABSTOP, 246, 25, 83, 9
+    CONTROL         "<a>5E0E D7A1 0B3E 77D2 1F00 8A3C 9D11 C0FE 4B2A 33C7</a>", IDC_HOME_TOPPRINT, "SysLink", WS_TABSTOP, 11, 35, 230, 9
+    LTEXT           "", IDC_HOME_SEP, 11, 47, 318, 1
+    LTEXT           "This PC is not ready for crisis logons yet.", IDC_HOME_BANDTEXT, 17, 57, 230, 9, SS_NOPREFIX
+    PUSHBUTTON      "Set up this PC", IDC_W_FIX, 254, 54, 70, 14
+    LTEXT           "", IDC_HOME_BAND, 11, 52, 318, 19, WS_CLIPSIBLINGS
+    CONTROL         "", IDC_HOME_ART, "Static", SS_OWNERDRAW, 33, 78, 64, 60
+    CTEXT           "TPM of this PC", IDC_HOME_NAME, 11, 141, 108, 9, SS_NOPREFIX
+    CTEXT           "TPM 2.0", IDC_HOME_META, 11, 151, 108, 17, SS_NOPREFIX
+    CONTROL         "TPM", IDC_W_SEG_TPM, "Button", BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP, 36, 170, 80, 10
+    CONTROL         "YubiKey", IDC_W_SEG_PIV, "Button", BS_AUTORADIOBUTTON, 36, 181, 80, 10
+    CONTROL         "USB key", IDC_W_SEG_USB, "Button", BS_AUTORADIOBUTTON, 36, 192, 80, 10
+    LTEXT           "Page of the state (IDD_HOME_W_*)", IDC_HOME_PAGE, 129, 78, 200, 124, NOT WS_VISIBLE
+    LTEXT           "", IDC_HOME_PREPSEP, 11, 210, 318, 1
+    LTEXT           "This PC", IDC_HOME_PREPTITLE, 11, 215, 108, 9, SS_NOPREFIX
+    LTEXT           "All your machines", IDC_HOME_PREPTITLE2, 129, 215, 200, 9, SS_NOPREFIX
+    PUSHBUTTON      "Check this PC", IDC_W_CHECK, 11, 226, 108, 16
+    PUSHBUTTON      "Deployment script...", IDC_W_SCRIPT, 129, 226, 200, 16
+    LTEXT           "For a GPO registry preference:", IDC_HOME_PREPNOTE, 129, 246, 104, 9, SS_NOPREFIX
+    CONTROL         "<a>export the settings as .reg</a>", IDC_W_REG, "SysLink", WS_TABSTOP, 234, 246, 95, 9
+    LTEXT           "", IDC_HOME_STATUSICON, 11, 259, 11, 10
+    LTEXT           "Next: generate the key, then ask the vault for its certificate.", IDC_STATUS, 24, 259, 305, 9, SS_NOPREFIX | SS_EDITCONTROL
+    CONTROL         "<a>About NeversKey</a>", IDC_ABOUT, "SysLink", WS_TABSTOP, 11, 272, 80, 9
+END
+
+IDD_HOME_W_NONE DIALOGEX 0, 0, 200, 44
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "This PC has no TPM. Insert a YubiKey or a USB key to carry the NeversKey.", IDC_HOME_BOXTEXT, 0, 0, 200, 18, SS_NOPREFIX
+    CONTROL         "Where do I get the certificate?", IDC_W_VAULT, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 22, 200, 22
+END
+
+IDD_HOME_W_EIDV DIALOGEX 0, 0, 200, 47
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "Install EIDVirtual", IDC_W_EIDV, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 0, 200, 22
+    CONTROL         "Where do I get the certificate?", IDC_W_VAULT, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 25, 200, 22
+END
+
+IDD_HOME_W_BLANK_USB DIALOGEX 0, 0, 200, 47
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "Request a NeversKey", IDC_W_REQUEST, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 0, 200, 22
+    CONTROL         "Where do I get the certificate?", IDC_W_VAULT, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 25, 200, 22
+END
+
+IDD_HOME_W_BLANK DIALOGEX 0, 0, 200, 61
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "1  Prepare", IDC_HOME_STEP1, 0, 2, 44, 9, SS_NOPREFIX
+    LTEXT           "2  Ask the vault", IDC_HOME_STEP2, 50, 2, 70, 9, SS_NOPREFIX
+    LTEXT           "3  Install", IDC_HOME_STEP3, 126, 2, 60, 9, SS_NOPREFIX
+    CONTROL         "Generate the key", IDC_W_GENERATE, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 14, 200, 22
+    CONTROL         "Where do I get the certificate?", IDC_W_VAULT, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 39, 200, 22
+END
+
+IDD_HOME_W_KEYED DIALOGEX 0, 0, 200, 61
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "1  Prepare", IDC_HOME_STEP1, 0, 2, 44, 9, SS_NOPREFIX
+    LTEXT           "2  Ask the vault", IDC_HOME_STEP2, 50, 2, 70, 9, SS_NOPREFIX
+    LTEXT           "3  Install", IDC_HOME_STEP3, 126, 2, 60, 9, SS_NOPREFIX
+    CONTROL         "Request the certificate", IDC_W_REQUEST, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 14, 200, 22
+    CONTROL         "Erase the key and start over", IDC_W_CANCEL, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 39, 200, 22
+END
+
+IDD_HOME_W_PENDING DIALOGEX 0, 0, 200, 141
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "1  Prepare", IDC_HOME_STEP1, 0, 2, 44, 9, SS_NOPREFIX
+    LTEXT           "2  Ask the vault", IDC_HOME_STEP2, 50, 2, 70, 9, SS_NOPREFIX
+    LTEXT           "3  Install", IDC_HOME_STEP3, 126, 2, 60, 9, SS_NOPREFIX
+    GROUPBOX        "", IDC_HOME_BOX, 0, 14, 200, 76
+    LTEXT           "1. Transfer the request file to the vault custodian.\n2. Read them this code by phone:", IDC_HOME_BOXTEXT, 7, 23, 186, 18, SS_NOPREFIX | SS_EDITCONTROL
+    EDITTEXT        IDC_HOME_CODE, 7, 41, 186, 18, ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER
+    LTEXT           "", IDC_HOME_HINT, 7, 61, 186, 9, SS_NOPREFIX
+    CONTROL         "<a>Copy the path of the request</a>", IDC_HOME_BOXLINK, "SysLink", WS_TABSTOP, 7, 75, 186, 9
+    CONTROL         "Install the certificate", IDC_W_INSTALL, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 94, 200, 22
+    CONTROL         "Erase the key and start over", IDC_W_CANCEL, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 119, 200, 22
+END
+
+IDD_HOME_W_PENDING_USB DIALOGEX 0, 0, 200, 127
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "", IDC_HOME_BOX, 0, 0, 200, 76
+    LTEXT           "1. Transfer the request file to the vault custodian.\n2. Read them this code by phone:", IDC_HOME_BOXTEXT, 7, 9, 186, 18, SS_NOPREFIX | SS_EDITCONTROL
+    EDITTEXT        IDC_HOME_CODE, 7, 27, 186, 18, ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER
+    LTEXT           "", IDC_HOME_HINT, 7, 47, 186, 9, SS_NOPREFIX
+    CONTROL         "<a>Copy the path of the request</a>", IDC_HOME_BOXLINK, "SysLink", WS_TABSTOP, 7, 61, 186, 9
+    CONTROL         "Install the response", IDC_W_INSTALL, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 80, 200, 22
+    CONTROL         "Cancel the request", IDC_W_CANCEL, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 105, 200, 22
+END
+
+IDD_HOME_W_VALID DIALOGEX 0, 0, 200, 132
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Machines added on this PC", IDC_HOME_LISTTITLE, 0, 0, 200, 9, SS_NOPREFIX
+    CONTROL         "", IDC_HOME_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 0, 11, 200, 52
+    PUSHBUTTON      "Connect", IDC_W_CONNECT, 0, 66, 47, 14
+    PUSHBUTTON      "PowerShell", IDC_W_PS, 51, 66, 47, 14
+    PUSHBUTTON      "Files", IDC_W_FILES, 102, 66, 47, 14
+    PUSHBUTTON      "Manage", IDC_W_MANAGE, 153, 66, 47, 14
+    CONTROL         "Add a machine", IDC_W_ADD, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 85, 200, 22
+    CONTROL         "End the crisis", IDC_W_END, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 110, 200, 22
+END
+
+IDD_HOME_W_EXPIRED DIALOGEX 0, 0, 200, 47
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "Start again with a new key", IDC_W_AGAIN, "Button", BS_DEFCOMMANDLINK | WS_TABSTOP, 0, 0, 200, 22
+    CONTROL         "End the crisis", IDC_W_END, "Button", BS_COMMANDLINK | WS_TABSTOP, 0, 25, 200, 22
+END
+
+IDD_DEPLOY DIALOGEX 0, 0, 306, 110
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "What a machine needs for crisis logons, as a .reg file to deploy with a GPO registry preference: the root of the vault (public, no secret) and the logon settings. The machine certificate still needs the deployment script.", -1, 0, 2, 292, 34
+    LTEXT           "&Output (.reg):", -1, 0, 45, 74, 8
+    EDITTEXT        IDC_OUTFILE, 76, 43, 170, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "B&rowse...", IDC_BROWSE_OUT, 250, 42, 42, 14
+    CONTROL         "", IDC_INFO_ICON, "Static", SS_ICON | SS_REALSIZEIMAGE, 0, 63, 10, 10
+    CONTROL         "<a>PKU2U online identities must be allowed: why, and what the STIG says</a>", IDC_PKU2U_LINK, "SysLink", WS_TABSTOP, 14, 64, 278, 10
+    LTEXT           "", IDC_STATUS, 0, 80, 292, 26, SS_EDITCONTROL
+END
+
+IDD_CHECKLOCAL DIALOGEX 0, 0, 306, 280
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "", IDC_CHECKAREA, 0, 0, 292, 238, NOT WS_VISIBLE
+    EDITTEXT        IDC_LOG, 0, 146, 292, 90, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | NOT WS_VISIBLE
+    CONTROL         "<a>Advanced: show the log</a>", IDC_LOG_LINK, "SysLink", WS_TABSTOP, 0, 242, 200, 10
+    LTEXT           "", IDC_STATUS, 0, 254, 292, 20
+END
+
+IDD_ADDMACHINE DIALOGEX 0, 0, 306, 280
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Type the name of the machine. NeversKey logs on to it once (this asks for administrator rights) and shows the certificate it presents: compare it with the one Check this PC shows on that machine, then trust it. This PC then accepts that certificate only.", -1, 0, 2, 292, 34
+    LTEXT           "&Machine:", -1, 0, 45, 74, 8
+    EDITTEXT        IDC_TARGET, 76, 43, 170, 12, ES_AUTOHSCROLL
+    EDITTEXT        IDC_LOG, 0, 61, 292, 166, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    CONTROL         "<a>Advanced: show the log</a>", IDC_LOG_LINK, "SysLink", WS_TABSTOP, 0, 231, 200, 10
+    LTEXT           "", IDC_STATUS, 0, 245, 292, 28
+END
+
+IDD_ADMINKEY DIALOGEX 0, 0, 306, 280
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "The PIV card refused its default management key: whoever set up the card changed it (YubiKey Manager: Applications, PIV, Management key). Type it, 48 hexadecimal digits. It is used for this operation only.", -1, 0, 2, 292, 26
+    LTEXT           "Management &key:", -1, 0, 35, 74, 8
+    EDITTEXT        IDC_PASS1, 76, 33, 216, 12, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT           "", IDC_STATUS, 0, 52, 292, 20
+END
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE
+BEGIN
+    "resource_station.h\0"
+END
+
+2 TEXTINCLUDE
+BEGIN
+    "#include ""winres.h""\r\n"
+    "#include ""resource_common.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE
+BEGIN
+    "#define NK_RC_DESCRIPTION ""NeversKey Emergency Access""\r\n"
+    "#define NK_RC_NAME ""NeversKeyEmergencyAccess""\r\n"
+    "#include ""Common.rc""\r\n"
+    "#include ""Common.rc2""\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define NK_RC_DESCRIPTION "NeversKey Emergency Access"
+#define NK_RC_NAME "NeversKeyEmergencyAccess"
+#include "Common.rc"
+#include "Common.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Settings shared by the three projects: the library of the common code
+    (NeversKeyEmergencyAccessCore) and the two executables built from it, NeversKeyEmergencyAccess.exe (the
+    administrator workstation) and NeversKeyEmergencyAccessVault.exe (the offline ceremony).
+    Imported after Microsoft.Cpp.props.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+      /p:NkTestHooks=true builds the test variant into x64\Release-TestHooks: the
+      environment variables NEVERSKEY_TEST_CAMERA, NEVERSKEY_TEST_DEVICE,
+      NEVERSKEY_TEST_PIV and the command piv-test-card exist only there
+      (tests\Test-Cli.ps1). The shipped executables never read them.
+  -->
+  <PropertyGroup>
+    <NkOutSuffix Condition="'$(NkTestHooks)'=='true'">-TestHooks</NkOutSuffix>
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)$(NkOutSuffix)\</OutDir>
+    <IntDir>$(SolutionDir)build\$(Platform)\$(Configuration)$(NkOutSuffix)\$(ProjectName)\</IntDir>
+    <GenerateManifest>false</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0A00;NTDDI_VERSION=0x0A00000A;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SolutionDir)third_party\qrcodegen;$(SolutionDir)third_party\quirc;$(SolutionDir)lib\eidvirtual;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <!-- one section per function: the linker keeps only what an executable calls -->
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(NkTestHooks)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>NK_TEST_HOOKS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>$(SolutionDir)lib\eidvirtual\$(Platform)\$(Configuration)\EIDVirtualProvision.lib;winscard.lib;cabinet.lib;bcrypt.lib;ncrypt.lib;crypt32.lib;comctl32.lib;uxtheme.lib;dwmapi.lib;comdlg32.lib;shell32.lib;shlwapi.lib;ole32.lib;uuid.lib;wer.lib;mfplat.lib;mf.lib;mfreadwrite.lib;mfuuid.lib;windowscodecs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- the EIDVirtual library comes without its PDB files, and merges two pch.obj -->
+      <AdditionalOptions>/ignore:4099 /ignore:4255 %(AdditionalOptions)</AdditionalOptions>
+      <DataExecutionPrevention>true</DataExecutionPrevention>
+      <RandomizedBaseAddress>true</RandomizedBaseAddress>
+    </Link>
+    <Lib>
+      <AdditionalOptions>/ignore:4221 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <!--
+      Hybrid CRT: vcruntime linked statically, the C runtime itself taken from the
+      system UCRT (ucrtbase.dll, present on every Windows 10+). No redistributable,
+      small executable.
+  -->
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>ucrtd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>libucrtd.lib</IgnoreSpecificDefaultLibraries>
+    </Link>
+  </ItemDefinitionGroup>
+  <!--
+      Release, small: /O1, /Gw (global data in its own section, dropped when
+      unused), full link-time code generation (not incremental), and /OPT:REF,ICF
+      kept explicitly since /DEBUG would turn them off.
+  -->
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MinSpace</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <AdditionalOptions>/Gw %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>ucrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>libucrt.lib</IgnoreSpecificDefaultLibraries>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- version.h from "git describe" before every build (GenerateVersion.ps1) -->
+  <!-- by the library only: the executables are built after it, without a race on the file -->
+  <Target Name="GenerateVersionHeader" BeforeTargets="PrepareForBuild" Condition="'$(NkGenerateVersion)'=='true'">
+    <PropertyGroup>
+      <PowerShellExe Condition=" '$(PowerShellExe)'=='' ">%WINDIR%\System32\WindowsPowerShell\v1.0\powershell.exe</PowerShellExe>
+      <VersionScriptPath>$(ProjectDir)..\GenerateVersion.ps1</VersionScriptPath>
+      <VersionHeaderPath>$(ProjectDir)version.h</VersionHeaderPath>
+    </PropertyGroup>
+    <Exec Command="$(PowerShellExe) -NoProfile -ExecutionPolicy Bypass -File &quot;$(VersionScriptPath)&quot; -outPath &quot;$(VersionHeaderPath)&quot;" StandardOutputImportance="high" />
+  </Target>
+</Project>
