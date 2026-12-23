@@ -178,7 +178,9 @@ BEGIN
     LTEXT           "Type the name of the machine. NeversKey logs on to it once (this asks for administrator rights) and shows the certificate it presents: compare it with the one Check this PC shows on that machine, then trust it. This PC then accepts that certificate only.", -1, 0, 2, 292, 34
     LTEXT           "&Machine:", -1, 0, 45, 74, 8
     EDITTEXT        IDC_TARGET, 76, 43, 170, 12, ES_AUTOHSCROLL
-    EDITTEXT        IDC_LOG, 0, 61, 292, 166, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    CONTROL         "", IDC_IPWARN_ICON, "Static", SS_ICON | SS_REALSIZEIMAGE, 0, 61, 10, 10
+    LTEXT           "Type the machine's name, never its IP address: a crisis logon by IP address is not possible.", IDC_IPWARN, 14, 62, 278, 9, SS_NOPREFIX
+    EDITTEXT        IDC_LOG, 0, 76, 292, 151, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
     CONTROL         "<a>Advanced: show the log</a>", IDC_LOG_LINK, "SysLink", WS_TABSTOP, 0, 231, 200, 10
     LTEXT           "", IDC_STATUS, 0, 245, 292, 28
 END

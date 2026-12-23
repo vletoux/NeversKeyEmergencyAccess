@@ -785,6 +785,9 @@ typedef VOID (WINAPI *PFN_NK_STEP)(_In_ PVOID pvContext, _In_ NK_STEP_STATUS sta
 // the WinRM client of this workstation sends the NeversKey to this host (TrustedHosts)
 BOOL NkConnectTrustsHost(_In_z_ PCWSTR szHost);
 
+// an IPv4 or IPv6 address rather than a machine name: refused, a crisis logon works by name only
+BOOL NkHostIsIpAddress(_In_z_ PCWSTR szHost);
+
 // Trust. A certificate becomes trusted on this workstation (the root of the vault,
 // the acceptor of a machine, in Local Cert Issuer) only once someone validated
 // it: its thumbprint given beforehand, or a person who looked at it (pfnAsk),

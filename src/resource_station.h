@@ -18,6 +18,8 @@
 #define IDR_ENROLL_PS1                  300
 #define IDC_INFO_ICON                   1117
 #define IDC_PKU2U_LINK                  1118
+#define IDC_IPWARN_ICON                 1119
+#define IDC_IPWARN                      1120
 #define IDC_OUTFILE                     1501
 #define IDC_BROWSE_OUT                  1502
 #define IDC_TARGET                      1708

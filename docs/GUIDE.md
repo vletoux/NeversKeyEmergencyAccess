@@ -102,7 +102,7 @@ The card arrives sealed for this workstation and this Windows account, once. **I
 
 The machines added on this PC are listed with the thumbprint of their certificate.
 
-- **Add a machine** (shield), once per machine (once added, the message that says so offers **Connect now**, in the same window): NeversKey starts a PKU2U exchange with it over Remote Desktop, or WinRM when Remote Desktop does not answer, reads the certificate the machine presents and checks that it signed the reply. It then shows the certificate, as Remote Desktop does for one it cannot verify, and pins it in `Local Cert Issuer` only once you trust it. Compare it with the certificate of the machine that **Check this PC** lists on that machine (**View**). A certificate that changed since the machine was added is flagged.
+- **Add a machine** (shield), once per machine (once added, the message that says so offers **Connect now**, in the same window): NeversKey starts a PKU2U exchange with it over Remote Desktop, or WinRM when Remote Desktop does not answer, reads the certificate the machine presents and checks that it signed the reply. It then shows the certificate, as Remote Desktop does for one it cannot verify, and pins it in `Local Cert Issuer` only once you trust it. Compare it with the certificate of the machine that **Check this PC** lists on that machine (**View**). A certificate that changed since the machine was added is flagged. **Type the machine's name, never its IP address**: a crisis logon by IP address is not possible, and NeversKey refuses one.
 - **Connect**, on a machine: NeversKey finds the NeversKey and checks that its key signs without PIN, saves it as the Windows credential for the machine, checks that PKU2U can start an exchange, and opens `mstsc /restrictedadmin`.
 - Under each machine, the other ways in, prepared the same way: **PowerShell** (`Enter-PSSession`, see below), **Files** (the Explorer on `\\machine\C$`) and **Manage** (Computer Management of the machine: services, shared folders, local users, disks). Its Event Viewer works once the deployment script or the machine certificate fix of this version has run on the machine (Check this PC warns otherwise). Device Manager has no remote mode since Windows 8, and Disk Management and the sessions of Shared Folders do not accept the NeversKey: use a PowerShell session (`Get-Disk`, `Get-Volume`, `Get-PnpDevice`, `pnputil`). Windows Server 2019, Windows Server 2022 and Windows 10 refuse WMI over DCOM. As for PowerShell, only the built-in Administrator gets a full token over the network, unless `LocalAccountTokenFilterPolicy` = 1.
 - **End the crisis**: the NeversKey is deleted (the TPM key and its certificate, slot 9E emptied and its key replaced, or the card of the USB key), and every change of the connections is undone. Every change was recorded before it was made; the machine part asks for elevation.
@@ -131,6 +131,7 @@ Each machine added has two buttons: **Connect** (Remote Desktop) and **PowerShel
 
 - the machine accepts WinRM: **Check this PC**, run on it, sets up PowerShell remoting with Remote Desktop (`Turn on`: Remote Desktop, then `Enable-PSRemoting`); `audit --local` reports `winrm=` and warns when it is off;
 - with no Kerberos, the workstation must trust the machine name for WinRM: the first time, **PowerShell** asks for elevation and adds it to `TrustedHosts` (a policy that sets the list must name it); **End the crisis** puts `TrustedHosts` back as it was;
+- the WinRM client of the workstation must name the service `WSMAN/<machine>` rather than `HTTP/<machine>`, its default (Microsoft KB 4549715): connect sets `spn_prefix` = `WSMAN` under `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Client` when the value is absent, and leaves it in place after the crisis. A different value already there is reported and kept;
 - a local account other than the built-in Administrator gets a filtered token over the network (UAC remote restrictions), so WinRM refuses it unless `LocalAccountTokenFilterPolicy` = 1: to use remoting, make the built-in Administrator (managed by Windows LAPS) the break-glass account. Check this PC says so when the crisis account is another one;
 - from the command line: `NeversKey connect --cert root.cer --target <machine> --powershell` (and, elevated, `connect --machine-only --powershell --target <machine>` for `TrustedHosts`); a script also works with `Invoke-Command -ComputerName <machine> -FilePath .ix.ps1`, without `-Credential`, once connected.
 
@@ -146,13 +147,13 @@ Each machine added has two buttons: **Connect** (Remote Desktop) and **PowerShel
 
 | Where | What needs elevation | How |
 |---|---|---|
-| Set up this PC | Root in `Local Cert Issuer`, local identity provider, PKU2U online identities, on the workstation | Asks for elevation at once, with no window; declined, nothing changes and the status line says so (`connect --machine-only`). |
+| Set up this PC | Root in `Local Cert Issuer`, local identity provider, PKU2U online identities, `WSMAN` as service name of the WinRM client, on the workstation | Asks for elevation at once, with no window; declined, nothing changes and the status line says so (`connect --machine-only`). |
 | Check this PC | Each change of a row, each removal of a certificate | One elevation per button (`local-fix`). |
 | Add a machine | The certificate of the machine pinned in `Local Cert Issuer` of the workstation | Runs only that part elevated (`retrieve-server-cert`); its window asks before pinning. |
 | Connect | The changes above, when still missing | Asked first, then the connection runs as a standard user. |
 | PowerShell | The changes above, and the machine in `TrustedHosts` of WinRM, when still missing | Asked first (`connect --machine-only --powershell --target`), then PowerShell runs as a standard user. |
 | Files, Manage | The changes above, when still missing | Asked first, then the Explorer or Computer Management opens (Computer Management asks for its own elevation, as always). |
-| End the crisis | Undoing those changes | After the user part, the machine part elevated. |
+| End the crisis | Undoing those changes, except the service name of the WinRM client, which stays | After the user part, the machine part elevated. |
 | Install EIDVirtual | The EIDVirtual setup | The setup asks for it. |
 
 Everything else (the vault, backups, scripts, the NeversKey on the TPM, the PIV card or the USB key, the credentials of Connect) runs as a standard user.

@@ -1989,6 +1989,13 @@ static VOID OnAddMachine(_In_ HWND hDlg)
     HRESULT hr = S_OK;
 
     NkGuiGetItemText(hDlg, IDC_TARGET, szTarget, ARRAYSIZE(szTarget));
+    // refused before the elevation prompt: the machine is known by its name only
+    if (NkHostIsIpAddress(szTarget))
+    {
+        NK_TRACE(NkTraceWarning, L"add a machine: %s is an IP address", szTarget);
+        NkUiSetStatus(hDlg, L"This is an IP address: type the name of the machine, as Check this PC shows it on that machine.", TRUE);
+        goto Cleanup;
+    }
     NkRootThumbprint(&g_ws.root, szSha1, ARRAYSIZE(szSha1));
     // the certificate read is shown before it is pinned; Remote Desktop, else WinRM
     hr = StringCchPrintfW(szArgs, ARRAYSIZE(szArgs), L"retrieve-server-cert --cert \"%s\" --target %s --root-thumbprint %s --ask-window",
@@ -2065,6 +2072,41 @@ Cleanup:
     return;
 }
 
+static HFONT s_hIpWarnFont = NULL;
+
+// the control's text in the bold of the dialog's font; *phFont is created once and freed by the caller
+static VOID SetBoldText(_In_ HWND hDlg, _In_ int id, _Inout_ HFONT* phFont)
+{
+    HWND hText = GetDlgItem(hDlg, id);
+    HFONT hDialogFont = (HFONT)SendMessageW(hDlg, WM_GETFONT, 0, 0);
+    LOGFONTW lf = { 0 };
+
+    if (hText == NULL || hDialogFont == NULL)
+    {
+        NK_TRACE(NkTraceWarning, L"SetBoldText(%d): no control or no dialog font", id);
+        goto Cleanup;
+    }
+    if (*phFont == NULL)
+    {
+        if (GetObjectW(hDialogFont, sizeof(lf), &lf) != sizeof(lf))
+        {
+            NK_TRACE(NkTraceWarning, L"GetObjectW(dialog font) failed");
+            goto Cleanup;
+        }
+        lf.lfWeight = FW_BOLD;
+        *phFont = CreateFontIndirectW(&lf);
+        if (*phFont == NULL)
+        {
+            NK_TRACE(NkTraceWarning, L"CreateFontIndirectW(%s, bold) failed: 0x%08X", lf.lfFaceName, NkHrLast());
+            goto Cleanup;
+        }
+    }
+    (VOID)SendMessageW(hText, WM_SETFONT, (WPARAM)*phFont, FALSE);
+
+Cleanup:
+    return;
+}
+
 static BOOL ReadyAddMachine(_In_ HWND hDlg)
 {
     return NkGuiHasText(hDlg, IDC_TARGET);
@@ -2081,7 +2123,17 @@ static INT_PTR CALLBACK AddMachineProc(_In_ HWND hDlg, _In_ UINT message, _In_ W
             g_szAdded[0] = L'\0';
             (VOID)SendDlgItemMessageW(hDlg, IDC_TARGET, EM_LIMITTEXT, NK_MAX_HOST, 0);
             (VOID)SendDlgItemMessageW(hDlg, IDC_TARGET, EM_SETCUEBANNER, TRUE, (LPARAM)L"Machine name, for instance SRV-FILE01");
+            NkUiSetStockIcon(hDlg, IDC_IPWARN_ICON, SIID_WARNING, 16);
+            SetBoldText(hDlg, IDC_IPWARN, &s_hIpWarnFont);
             result = TRUE;
+            break;
+        case WM_DESTROY:
+            if (s_hIpWarnFont != NULL)
+            {
+                (VOID)DeleteObject(s_hIpWarnFont);
+                s_hIpWarnFont = NULL;
+            }
+            result = FALSE;
             break;
         case WM_NK_UPDATE:
             if (g_szAdded[0] != L'\0')

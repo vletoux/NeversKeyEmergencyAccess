@@ -9,10 +9,13 @@
 // Every change is recorded first, machine changes in
 // %ProgramData%\NeversKey\connect.state, user changes in
 // %LOCALAPPDATA%\NeversKey\connect.state, so that "connect --cleanup" puts
-// the workstation back as it was.
+// the workstation back as it was. One exception: the service name of the
+// WinRM client (spn_prefix = WSMAN) stays.
 
 #include "nk.h"
 #include "connect_internal.h"
+#include <winsock2.h>
+#include <ws2tcpip.h>
 #include <wincred.h>
 #define SECURITY_WIN32
 #include <sspi.h>
@@ -21,6 +24,7 @@
 #include <strsafe.h>
 
 #pragma comment(lib, "secur32.lib")
+#pragma comment(lib, "ws2_32.lib")
 
 #define NK_LOCAL_IDP_KEY L"SOFTWARE\\Microsoft\\IdentityStore\\LoadParameters\\{6D0F37E4-4FAC-4E44-9C07-6B8343FE4953}"
 #define NK_PKU2U_KEY L"SYSTEM\\CurrentControlSet\\Control\\Lsa\\pku2u"
@@ -28,6 +32,8 @@
 #define NK_TRUST_DEFAULT_KEY L"SOFTWARE\\Microsoft\\SystemCertificates\\Local Cert Issuer"
 #define NK_WSMAN_CLIENT_KEY L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN\\Client"
 #define NK_WINRM_POLICY_KEY L"SOFTWARE\\Policies\\Microsoft\\Windows\\WinRM\\Client"
+#define NK_SPN_PREFIX_VALUE L"spn_prefix"
+#define NK_SPN_PREFIX_WSMAN L"WSMAN"
 #define NK_TRUSTED_HOSTS_MAX 2048
 #define NK_STATE_LINE_MAX (NK_TRUSTED_HOSTS_MAX + 64)
 #define NK_MAX_TOKEN 65536
@@ -1214,6 +1220,94 @@ static HRESULT RestoreTrustedHosts(_In_z_ PCWSTR szPrevious)
     return hr;
 }
 
+// --- service name of the WinRM client ------------------------------------------------------
+
+// The WinRM client names the service HTTP/<host> unless spn_prefix says
+// otherwise (Microsoft KB 4549715). PKU2U starts an exchange for WSMAN/<host>
+// and refuses HTTP/<host>: without this value, PowerShell remoting from
+// Windows 10, Windows Server 2019 and Windows Server 2022 fails. The value is
+// a client-wide setting that also suits Kerberos once the WSMAN/ names are
+// registered, so it is left in place at the end of the crisis.
+
+// the value as the WinRM client reads it: empty when absent
+_Must_inspect_result_
+static HRESULT ReadSpnPrefix(_Out_writes_z_(cch) PWSTR sz, _In_ DWORD cch)
+{
+    DWORD cb = cch * (DWORD)sizeof(WCHAR);
+    HRESULT hr = S_OK;
+    LSTATUS status = RegGetValueW(HKEY_LOCAL_MACHINE, NK_WSMAN_CLIENT_KEY, NK_SPN_PREFIX_VALUE, RRF_RT_REG_SZ, NULL, sz, &cb);
+
+    if (status == ERROR_FILE_NOT_FOUND)
+    {
+        sz[0] = L'\0';
+    }
+    else if (status != ERROR_SUCCESS)
+    {
+        sz[0] = L'\0';
+        hr = NK_TRACE_WIN32(status, L"RegGetValueW(HKLM\\%s, %s)", NK_WSMAN_CLIENT_KEY, NK_SPN_PREFIX_VALUE);
+    }
+    sz[cch - 1] = L'\0';
+    return hr;
+}
+
+static BOOL SpnPrefixMissing(VOID)
+{
+    WCHAR sz[64];
+
+    return SUCCEEDED(ReadSpnPrefix(sz, ARRAYSIZE(sz))) && sz[0] == L'\0';
+}
+
+// elevated when the value is missing; a value set by someone else is reported and kept,
+// as TrustedHosts set by a policy is
+_Must_inspect_result_
+static HRESULT ConnectSpnPrefix(_In_ NK_CONNECT_RUN* pRun)
+{
+    WCHAR sz[64];
+    LSTATUS status = ERROR_SUCCESS;
+    HRESULT hr = ReadSpnPrefix(sz, ARRAYSIZE(sz));
+
+    if (FAILED(hr))
+    {
+        // never written over a value that could not be read; Remote Desktop does not need it
+        NK_STEP(pRun, NkStepWarning, L"The service name of the WinRM client (spn_prefix) could not be read: left as it is, "
+            L"PowerShell remoting may fail from this workstation.");
+        hr = S_OK;
+        goto Cleanup;
+    }
+    if (_wcsicmp(sz, NK_SPN_PREFIX_WSMAN) == 0)
+    {
+        NK_TRACE(NkTraceInfo, L"HKLM\\%s %s already \"%s\"", NK_WSMAN_CLIENT_KEY, NK_SPN_PREFIX_VALUE, sz);
+        NK_STEP(pRun, NkStepOk, L"Service name of the WinRM client already WSMAN.");
+        goto Cleanup;
+    }
+    if (sz[0] != L'\0')
+    {
+        NK_TRACE(NkTraceWarning, L"HKLM\\%s %s = \"%s\", kept", NK_WSMAN_CLIENT_KEY, NK_SPN_PREFIX_VALUE, sz);
+        NK_STEP(pRun, NkStepWarning, L"The service name of the WinRM client is set to %s (spn_prefix): left as it is, PowerShell remoting "
+            L"needs WSMAN.", sz);
+        goto Cleanup;
+    }
+    if (!NkIsElevated())
+    {
+        hr = NK_TRACE_WIN32(ERROR_ELEVATION_REQUIRED, L"HKLM\\%s %s = %s", NK_WSMAN_CLIENT_KEY, NK_SPN_PREFIX_VALUE, NK_SPN_PREFIX_WSMAN);
+        NK_STEP_FAILED(pRun, hr, L"The service name of the WinRM client must be set to WSMAN: " NK_ELEVATION_HINT L".");
+        goto Cleanup;
+    }
+    status = RegSetKeyValueW(HKEY_LOCAL_MACHINE, NK_WSMAN_CLIENT_KEY, NK_SPN_PREFIX_VALUE, REG_SZ, NK_SPN_PREFIX_WSMAN,
+        (DWORD)sizeof(NK_SPN_PREFIX_WSMAN));
+    if (status != ERROR_SUCCESS)
+    {
+        hr = NK_TRACE_WIN32(status, L"RegSetKeyValueW(HKLM\\%s, %s, %s)", NK_WSMAN_CLIENT_KEY, NK_SPN_PREFIX_VALUE, NK_SPN_PREFIX_WSMAN);
+        NK_STEP_FAILED(pRun, hr, L"The service name of the WinRM client could not be set to WSMAN.");
+        goto Cleanup;
+    }
+    NK_TRACE(NkTraceInfo, L"HKLM\\%s %s: absent -> \"%s\"", NK_WSMAN_CLIENT_KEY, NK_SPN_PREFIX_VALUE, NK_SPN_PREFIX_WSMAN);
+    NK_STEP(pRun, NkStepOk, L"Service name of the WinRM client set to WSMAN, for PowerShell remoting (kept after the crisis).");
+
+Cleanup:
+    return hr;
+}
+
 // --- machines added ----------------------------------------------------------------------------
 
 static BOOL IsHostName(_In_z_ PCWSTR sz)
@@ -1227,6 +1321,15 @@ static BOOL IsHostName(_In_z_ PCWSTR sz)
         fHost = (c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z') || (c >= L'0' && c <= L'9') || c == L'-' || c == L'_' || c == L'.';
     }
     return fHost;
+}
+
+BOOL NkHostIsIpAddress(_In_z_ PCWSTR szHost)
+{
+    IN_ADDR v4 = { 0 };
+    IN6_ADDR v6 = { 0 };
+
+    // InetPtonW needs no WSAStartup: it only parses
+    return InetPtonW(AF_INET, szHost, &v4) == 1 || InetPtonW(AF_INET6, szHost, &v6) == 1;
 }
 
 // acceptor=<host>:<SHA-1> in the machine state: the machines added on this
@@ -1302,6 +1405,11 @@ HRESULT NkConnectMachineChanges(_In_z_ PCWSTR szCertFile, _In_opt_ PFN_NK_STEP p
     if (!DwordIsOne(NK_PKU2U_KEY, L"AllowOnlineID"))
     {
         NK_STEP(&run, NkStepWarning, L"Allow PKU2U online identities (AllowOnlineID = 1).");
+        (*pcChanges)++;
+    }
+    if (SpnPrefixMissing())
+    {
+        NK_STEP(&run, NkStepWarning, L"Set the service name of the WinRM client to WSMAN (spn_prefix).");
         (*pcChanges)++;
     }
 
@@ -1735,6 +1843,14 @@ HRESULT NkRunConnect(_In_z_ PCWSTR szCertFile, _In_opt_z_ PCWSTR szHost, _In_ DW
     BOOL fTrustChanged = FALSE;
     HRESULT hr = S_OK;
 
+    // an IP address: the machine is added and its credential is saved under its name only
+    if (szHost != NULL && NkHostIsIpAddress(szHost))
+    {
+        hr = NK_E_USAGE;
+        NK_STEP_FAILED(&run, hr, L"%.80s is an IP address: type the name of the machine (the name Check this PC shows on it). A crisis "
+            L"logon by IP address is not possible.", szHost);
+        goto Cleanup;
+    }
     if ((!fMachineOnly || (fPowerShell && szHost != NULL)) && (szHost == NULL || !IsHostName(szHost)))
     {
         hr = NK_TRACE_HR(NK_E_USAGE, L"connect to host \"%.80s\"", szHost != NULL ? szHost : L"");
@@ -1767,6 +1883,11 @@ HRESULT NkRunConnect(_In_z_ PCWSTR szCertFile, _In_opt_z_ PCWSTR szHost, _In_ DW
         goto Cleanup;
     }
     hr = ConnectSettings(&run, pszState);
+    if (FAILED(hr))
+    {
+        goto Cleanup;
+    }
+    hr = ConnectSpnPrefix(&run);
     if (FAILED(hr))
     {
         goto Cleanup;
